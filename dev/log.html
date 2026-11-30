@@ -217,6 +217,9 @@ function normalObject() {
   };
   obj[Symbol('symbolKey')] = 'The key is a symbol.';
   console.log('A common object:', obj);
+  if (typeof Symbol.toStringTag === 'symbol') {
+    console.log('Custom preview name (User):', { firstName: 'John', [Symbol.toStringTag]: 'User' });
+  }
   // console.log(obj.classInstance);
   // console.log(obj.classInstance.__proto__);
   // console.log(Object.getPrototypeOf(obj.classInstance));
