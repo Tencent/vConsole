@@ -119,12 +119,14 @@ export function getPrototypeName(value) {
 
 const _getObjNamePattern = /(function|class) ([^ \{\()}]{1,})[\(| ]/;
 /**
- * Get an object's constructor name.
+ * Get an object's display name, falling back to its constructor name.
  */
 export function getObjName(obj) {
-  // const constructorName = obj?.constructor?.name;
-  // return constructorName || <string>Object.prototype.toString.call(obj).replace('[object ', '').replace(']', '');
   if (obj === null || obj === undefined) { return ''; }
+  if (typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+    const tag = obj[Symbol.toStringTag];
+    if (typeof tag === 'string') { return tag; }
+  }
   const results = _getObjNamePattern.exec(obj?.constructor?.toString() || '');
   return (results && results.length > 1) ? results[2] : '';
 }
