@@ -187,12 +187,51 @@ export class FetchProxyHandler<T extends typeof fetch> implements ProxyHandler<T
       }
     }
 
-    // save POST data
+    // save POST data.
+    // `fetch(url, init)` keeps the payload on `init.body`.
+    // `fetch(request)` (ky and others) keeps it on `Request.body`, a one-shot stream.
+    // Clone before reading so the original request body is left intact.
     if (init?.body) {
       item.postData = Helper.genFormattedBody(init.body);
+    } else if (!tool.isString(input)) {
+      const request = <Request>input;
+      if (request.body && typeof request.clone === 'function') {
+        this.captureRequestBody(request, item);
+      }
     }
 
     this.onUpdateCallback(item);
+  }
+
+  /**
+   * Read a Request body for the Network panel without consuming the original stream.
+   */
+  protected captureRequestBody(request: Request, item: VConsoleNetworkRequestItem) {
+    let cloned: Request;
+    try {
+      cloned = request.clone();
+    } catch (e) {
+      // Body is already disturbed, or this Request cannot be cloned.
+      return;
+    }
+    const done = (body: BodyInit) => {
+      const postData = Helper.genFormattedBody(body);
+      if (postData == null) {
+        return;
+      }
+      item.postData = postData;
+      this.onUpdateCallback(item);
+    };
+    const contentType = request.headers.get('content-type') || '';
+    if (contentType.includes('multipart/form-data')) {
+      cloned.formData().then(done).catch(() => {
+        // Unreadable body. Keep the request log without a payload.
+      });
+      return;
+    }
+    cloned.text().then(done).catch(() => {
+      // Unreadable body. Keep the request log without a payload.
+    });
   }
 
   protected afterFetch(item) {
