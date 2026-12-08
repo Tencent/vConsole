@@ -27,6 +27,7 @@ English | [简体中文](./CHANGELOG_CN.md)
 - `Fix(Network)` Fix `TypeError: Cannot set property fetch of #<Window> which has only a getter` when a third-party library defines `window.fetch` as a getter-only property via `Object.defineProperty`. (issue #662)
 - `Fix(Network)` Fix `fetch.toString()` error (`Function.prototype.toString requires that 'this' be a Function`) in Chrome 61 and other environments that override `Function.prototype.toString`, caused by missing `get` trap in `FetchProxyHandler`. (issue #679)
 - `Fix(Network)` Fix possible "Cannot read property" error by `sendBeacon`. (issue #615, #629)
+- `Fix(Network)` Fix missing Request Payload when `fetch` is called with a `Request` object (for example ky). The body lives on `Request.body` instead of `init.body`, and is now read from a clone so the original request is unchanged.
 - `Chore` Upgrade NPM dependencies: Svelte 3 → 5, svelte-preprocess 4 → 6, TypeScript 4 → 5, webpack-dev-server 4 → 5, webpack-cli 4 → 6, and other minor version updates.
 - `Chore` Remove unused/obsolete dependencies: `mutation-observer` (IE 9/10 polyfill) and `babel-plugin-add-module-exports`.
 
