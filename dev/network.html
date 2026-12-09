@@ -18,6 +18,7 @@
       <div class="hd">XMLHttpRequest</div>
 
       <a onclick="getAjax()" href="javascript:;" class="weui_btn weui_btn_default">GET XHR</a>
+      <a onclick="requestWithURL('xhr')" href="javascript:;" class="weui_btn weui_btn_default">GET XHR (URL Object)</a>
       <a onclick="putAjax()" href="javascript:;" class="weui_btn weui_btn_default">PUT XHR</a>
       <a onclick="postAjax()" href="javascript:;" class="weui_btn weui_btn_default">POST XHR (Data: Object)</a>
       <a onclick="postAjax('json')" href="javascript:;" class="weui_btn weui_btn_default">POST XHR (Data: JSON String)</a>
@@ -39,6 +40,7 @@
       <div class="hd">Fetch</div>
 
       <a onclick="getFetch()" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch</a>
+      <a onclick="requestWithURL('fetch')" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch (URL Object)</a>
       <a onclick="getFetchSimple()" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch (simple)</a>
       <a onclick="getFetchText()" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch Text</a>
       <a onclick="getFetchJsonText()" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch JSON Text</a>
@@ -55,6 +57,7 @@
       <div class="hd">Others</div>
 
       <a onclick="sendBeacon()" href="javascript:;" class="weui_btn weui_btn_default">sendBeacon</a>
+      <a onclick="requestWithURL('beacon')" href="javascript:;" class="weui_btn weui_btn_default">sendBeacon (URL Object)</a>
       <a onclick="axiosRequest('GET')" href="javascript:;" class="weui_btn weui_btn_default">Axios: GET</a>
       <a onclick="axiosRequest('POST')" href="javascript:;" class="weui_btn weui_btn_default">Axios: POST</a>
       <a onclick="zeptoRequest('POST')" href="javascript:;" class="weui_btn weui_btn_default">Zepto: POST</a>
@@ -151,6 +154,23 @@ function postAjax(postType, file = 'large.json') {
   xhr.setRequestHeader.apply(xhr, ['custom-auth', 'foobar']);
   xhr.send(postData);
   // xhr.send(JSON.stringify({foo: 'bar', id: Math.random(), '<xss0>': '<xss1> XSS Attack!'}));
+}
+
+function requestWithURL(type) {
+  vConsole.show();
+  const target = new URL('./data/success.json?method=' + type + 'URL', location.href);
+  if (type === 'fetch') {
+    window.fetch(target).then((response) => response.text()).then((text) => {
+      console.log('Fetch URL response:', text);
+    });
+  } else if (type === 'xhr') {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', target);
+    xhr.onload = () => console.log('XHR URL response:', xhr.responseText);
+    xhr.send();
+  } else {
+    console.log('Beacon URL queued:', navigator.sendBeacon(target, 'URL input'));
+  }
 }
 
 function getAjax() {

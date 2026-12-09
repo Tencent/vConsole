@@ -126,7 +126,7 @@ export class FetchProxyHandler<T extends typeof fetch> implements ProxyHandler<T
   }
 
   public apply(target: T, thisArg: typeof window, argsList) {
-    const input: RequestInfo = argsList[0];
+    const input: RequestInfo | URL = argsList[0];
     const init: RequestInit = argsList[1];
     const item = new VConsoleNetworkRequestItem();
     this.beforeFetch(item, input, init);
@@ -140,15 +140,15 @@ export class FetchProxyHandler<T extends typeof fetch> implements ProxyHandler<T
     });
   }
 
-  protected beforeFetch(item: VConsoleNetworkRequestItem, input: RequestInfo, init?: RequestInit) {
+  protected beforeFetch(item: VConsoleNetworkRequestItem, input: RequestInfo | URL, init?: RequestInit) {
     let url: URL,
         method = 'GET',
         requestHeader: HeadersInit = null;
 
     // handle `input` content
-    if (tool.isString(input)) { // when `input` is a string
+    if (tool.isString(input) || Object.prototype.toString.call(input) === '[object URL]') { // when `input` is a string or URL
       method = init?.method || 'GET';
-      url = Helper.getURL(<string>input);
+      url = Helper.getURL(String(input));
       requestHeader = init?.headers || null;
     } else { // when `input` is a `Request` object
       method = (<Request>input).method || 'GET';
