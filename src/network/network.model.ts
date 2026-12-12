@@ -65,7 +65,7 @@ export class VConsoleNetworkModel extends VConsoleModel {
    */
   public updateRequest(id: string, data: VConsoleNetworkRequestItem) {
     const { url } = data;
-    if (url && this.ignoreUrlRegExp?.test(url)) {
+    if (url && this.ignoreUrlRegExp && url.search(this.ignoreUrlRegExp) !== -1) {
       return;
     }
     const reqList = get(requestList);
