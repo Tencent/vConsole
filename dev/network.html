@@ -38,6 +38,7 @@
     <div class="section">
       <div class="hd">Fetch</div>
 
+      <a onclick="testGlobalUrlFilter()" href="javascript:;" class="weui_btn weui_btn_default">Filter repeated fetch updates</a>
       <a onclick="getFetch()" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch</a>
       <a onclick="getFetchSimple()" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch (simple)</a>
       <a onclick="getFetchText()" href="javascript:;" class="weui_btn weui_btn_default">GET Fetch Text</a>
@@ -189,6 +190,14 @@ function putAjax() {
   xhr.onerror = () => {
     console.log('put XHR Error');
   };
+}
+
+function testGlobalUrlFilter() {
+  showPanel();
+  vConsole.setOption('network.ignoreUrlRegExp', /filtered-request/g);
+  fetch('./data/large.json?filtered-request=1');
+  fetch('./data/large.json?filtered-request=2');
+  fetch('./data/large.json?visible-request=1');
 }
 
 function getFetch() {
