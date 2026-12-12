@@ -46,6 +46,8 @@ function setCookie() {
   console.info('setCookie() Start');
   const expires = (new Date('2030-12-17T03:24:00')).toUTCString();
   document.cookie = `foo1=bar1; expires=${expires}; path=/;`
+  const directory = location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1);
+  document.cookie = `directoryCookie=remove-me; path=${directory}`;
   console.info('setCookie() End');
 }
 
