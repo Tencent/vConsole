@@ -391,14 +391,15 @@ export function getStringWithinLength(str: string, maxLen: number) {
   if (bytes > maxLen) {
     // Truncate by accumulated byte count to respect the byte limit
     let byteCount = 0;
-    let i = 0;
-    for (; i < str.length; i++) {
-      byteCount += getStringBytes(str[i]);
+    let end = 0;
+    for (const char of str) {
+      byteCount += getStringBytes(char);
       if (byteCount > maxLen) {
         break;
       }
+      end += char.length;
     }
-    str = str.substring(0, i) + `...(${getBytesText(bytes)})`;
+    str = str.substring(0, end) + `...(${getBytesText(bytes)})`;
   }
   return str;
 }
