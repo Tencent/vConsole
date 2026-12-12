@@ -95,21 +95,20 @@ export class CookieStorage implements IStorage {
       hostname.shift();
     }
 
-    // delete cookies from all domains and all paths
-    for (let i = 0; i < domains.length; i++) {
-      const pathname = location?.pathname?.split('/') || [];
-      let path = '';
-      while (pathname.length > 0) {
-        const p = pathname.shift();
-        path += (path === '/' ? '' : '/') + p;
-        const options: CookieOptions = {
-          ...cookieOptions,
-          path,
-          domain: domains[i],
-          expires: new Date(0),
-        };
-        setCookie(key, '', options);
+    // A cookie path may end immediately before or after any slash in the URL.
+    const pathname = location.pathname;
+    const paths = new Set(['/', pathname]);
+    for (let i = 1; i < pathname.length; i++) {
+      if (pathname[i] === '/') {
+        paths.add(pathname.slice(0, i));
+        paths.add(pathname.slice(0, i + 1));
       }
+    }
+
+    for (const domain of domains) {
+      paths.forEach((path) => {
+        setCookie(key, '', { ...cookieOptions, path, domain, expires: new Date(0) });
+      });
     }
   }
 
