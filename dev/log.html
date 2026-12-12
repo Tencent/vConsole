@@ -160,8 +160,10 @@ function logTime() {
   for (let i = 0; i < 10; i++) {
     console.log('Wait...', i);
   }
+  console.time(label); // A second start should preserve the original time.
   console.timeEnd(label);
-  console.timeEnd(label);
+  console.time();
+  console.timeEnd('default');
 }
 
 function logGroup() {

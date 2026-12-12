@@ -148,16 +148,18 @@ export class VConsoleLogModel extends VConsoleModel {
   }
 
   protected _mockConsoleTime() {
-    const timeLog: { [label: string]: number } = {};
+    const timeLog: { [label: string]: number } = Object.create(null);
 
-    window.console.time = ((label: string = '') => {
-      timeLog[label] = Date.now();
+    window.console.time = ((label: string = 'default') => {
+      if (timeLog[label] === undefined) {
+        timeLog[label] = Date.now();
+      }
     }).bind(window.console);
 
-    window.console.timeLog = ((label: string = '', ...args) => {
+    window.console.timeLog = ((label: string = 'default', ...args) => {
       const pre = timeLog[label];
       let t = 0;
-      if (pre) {
+      if (pre !== undefined) {
         t = Date.now() - pre;
       }
       this.addLog({
@@ -166,10 +168,10 @@ export class VConsoleLogModel extends VConsoleModel {
       });
     }).bind(window.console);
 
-    window.console.timeEnd = ((label: string = '') => {
+    window.console.timeEnd = ((label: string = 'default') => {
       const pre = timeLog[label];
       let t = 0;
-      if (pre) {
+      if (pre !== undefined) {
         t = Date.now() - pre;
         delete timeLog[label];
       }
