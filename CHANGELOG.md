@@ -15,6 +15,7 @@ English | [简体中文](./CHANGELOG_CN.md)
 - `Fix(Network)` Fix wasm files being fetched twice when the Network panel is open, caused by `resp.clone()` teeing the body stream before the wasm check. (issue #674)
 - `Fix(Network)` Fix `result.value` maybe `undefined` when stream reading is done. (PR #715)
 - `Fix(Network)` Fix error when fetching `text/event-stream` (SSE) responses, caused by attempting to read the full response body instead of treating it as a stream. (issue #686)
+- `Fix(Network)` Show outgoing WebSocket messages only when the browser accepts the send on an open connection.
 - `Fix(Network)` Fix network requests not being captured after `destroy()` and re-creating a new VConsole instance, caused by the network model singleton not being cleared on removal. (issue #695)
 - `Fix(Network)` Fix `TypeError` when `requestHeader` is `undefined` in the Network panel. (issue #636, PR #693)
 - `Fix(Log)` Fix JS errors thrown before `DOMContentLoaded` not being captured, by binding `window.error` and `unhandledrejection` listeners in the constructor instead of `onReady()`. (issue #586)
