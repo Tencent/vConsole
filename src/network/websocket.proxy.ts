@@ -49,8 +49,11 @@ export class WebSocketProxyHandler<T extends WebSocket> implements ProxyHandler<
   protected getSend(target: T) {
     const targetFunction = Reflect.get(target, 'send');
     return (data: string | ArrayBufferLike | Blob | ArrayBufferView) => {
-      this.addMessage('send', data);
-      return targetFunction.apply(target, [data]);
+      const result = targetFunction.apply(target, [data]);
+      if (target.readyState === WebSocket.OPEN) {
+        this.addMessage('send', data);
+      }
+      return result;
     };
   }
 

@@ -86,6 +86,7 @@
       <div class="hd">WebSocket</div>
 
       <a onclick="wsConnect()" href="javascript:;" class="weui_btn weui_btn_default">Connect (echo.websocket.org)</a>
+      <a onclick="wsSendBeforeOpen()" href="javascript:;" class="weui_btn weui_btn_default">Send before open (no outgoing message)</a>
       <a onclick="wsSend()" href="javascript:;" class="weui_btn weui_btn_default">Send Message</a>
       <a onclick="wsClose()" href="javascript:;" class="weui_btn weui_btn_default">Close</a>
       <a onclick="wsConnectBinary()" href="javascript:;" class="weui_btn weui_btn_default">Connect + Send Binary</a>
@@ -700,6 +701,18 @@ function wsConnect() {
   ws.onmessage = (e) => { console.log('WebSocket message:', e.data); };
   ws.onerror = () => { console.error('WebSocket error'); };
   ws.onclose = (e) => { console.info('WebSocket closed, code:', e.code); };
+}
+
+function wsSendBeforeOpen() {
+  showPanel();
+  const sock = new WebSocket('wss://echo.websocket.org/?encoding=text');
+  try {
+    sock.send('This should not appear in Messages');
+  } catch (err) {
+    console.info('Early send:', err.name);
+  } finally {
+    sock.close();
+  }
 }
 
 function wsSend() {

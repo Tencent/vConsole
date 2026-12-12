@@ -15,6 +15,7 @@
 - `Fix(Network)` 修复开启 Network 面板时 wasm 文件被加载两次的问题，根本原因是 `resp.clone()` 在 wasm 检查之前对 body stream 进行了 tee 操作。(issue #674)
 - `Fix(Network)` 修复 stream 读取完成时 `result.value` 可能为 `undefined` 的问题。(PR #715)
 - `Fix(Network)` 修复抓取 `text/event-stream`（SSE）响应时报错的问题，根本原因是代码尝试整体读取响应体，而非将其作为流处理。(issue #686)
+- `Fix(Network)` 修复 WebSocket 未连接或已关闭时发送的消息被误记为已发送的问题。
 - `Fix(Network)` 修复调用 `destroy()` 后重新创建 VConsole 实例，Network 面板无法抓取请求的问题，根本原因是 network model 单例在移除时未被清除。(issue #695)
 - `Fix(Network)` 修复 Network 面板中 `requestHeader` 为 `undefined` 时抛出 `TypeError` 的问题。(issue #636, PR #693)
 - `Fix(Log)` 修复 `DOMContentLoaded` 之前抛出的 JS 错误无法被捕获的问题，将 `window.error` 和 `unhandledrejection` 监听器的绑定从 `onReady()` 移至构造函数中。(issue #586)
