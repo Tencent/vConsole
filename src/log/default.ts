@@ -41,7 +41,7 @@ export class VConsoleDefaultPlugin extends VConsoleLogPlugin {
       return;
     }
     window.removeEventListener('error', this.onErrorHandler);
-    window.removeEventListener('error', this.resourceErrorHandler);
+    window.removeEventListener('error', this.resourceErrorHandler, true);
     window.removeEventListener('unhandledrejection', this.rejectionHandler);
   }
 
@@ -85,7 +85,7 @@ export class VConsoleDefaultPlugin extends VConsoleLogPlugin {
         }, { noOrig: true });
       }
     };
-    window.removeEventListener('error', this.resourceErrorHandler);
+    window.removeEventListener('error', this.resourceErrorHandler, true);
     window.addEventListener('error', this.resourceErrorHandler, true);
   }
 
