@@ -54,6 +54,7 @@
     <div class="section">
       <div class="hd">Others</div>
 
+      <a onclick="checkequals()" href="javascript:;" class="weui_btn weui_btn_default">Preserve embedded equals signs in query and form values.</a>
       <a onclick="sendBeacon()" href="javascript:;" class="weui_btn weui_btn_default">sendBeacon</a>
       <a onclick="axiosRequest('GET')" href="javascript:;" class="weui_btn weui_btn_default">Axios: GET</a>
       <a onclick="axiosRequest('POST')" href="javascript:;" class="weui_btn weui_btn_default">Axios: POST</a>
@@ -425,6 +426,12 @@ function postImage() {
     method: 'POST',
   });
   console.info('postImage() End');
+}
+
+function checkequals() {
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', './data/success.json?a=x==&b=1');
+  xhr.send('c=y==&d=2'); // Expect a=x== and c=y== in the Network panel.
 }
 
 function sendBeacon() {
