@@ -190,6 +190,7 @@ function logGroup() {
 }
 
 function formattingLog() {
+  console.log('%c%s:%d', 'color:red', 'hello', 42); // hello:42, with hello in red
   console.log('%c red,%c blue, %c bold.', 'color:red', 'color:blue', 'font-weight:bold', '(Use %c format)');
   console.log('%c %c Continuous styling, only blue is applied.', 'color:red', 'color:blue', '(Use %c format)');
   console.log('Invalid styling format %c will be %c ignored.', {color:'blue'}, '"/>xss', 'font-weight:bold', '(Use %c format)');
