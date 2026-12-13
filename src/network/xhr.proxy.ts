@@ -104,6 +104,12 @@ export class XHRProxyHandler<T extends XMLHttpRequest> implements ProxyHandler<T
     const targetFunction = Reflect.get(target, 'open');
     return (...args) => {
       // console.log('Proxy open()');
+      if (this.item.method) {
+        const previous = this.item;
+        this.item = new VConsoleNetworkRequestItem();
+        this.item.requestType = 'xhr';
+        this.item.noVConsole = previous.noVConsole;
+      }
       const method = args[0];
       const url = args[1];
       this.item.method = method ? method.toUpperCase() : 'GET';
