@@ -34,6 +34,7 @@
       <div class="hd">Common Log</div>
 
       <a onclick="allDataTypes()" href="javascript:;" class="weui_btn weui_btn_default">All Data Types</a>
+      <a onclick="checkcapture()" href="javascript:;" class="weui_btn weui_btn_default">Detach the resource error listener on teardown.</a>
       <a onclick="logTypes()" href="javascript:;" class="weui_btn weui_btn_default">Log/Info/Debug/Warn/Error</a>
       <a onclick="differentPanelLog()" href="javascript:;" class="weui_btn weui_btn_default">Output to Different Panels</a>
       <a onclick="logTime()" href="javascript:;" class="weui_btn weui_btn_default">console.time</a>
@@ -287,6 +288,15 @@ function allDataTypes(aa, bb, cc) {
   console.log('Function:', allDataTypes);
   console.log('Class:', FooClass);
   console.log('ClassInstance:', new FooClass);
+}
+
+function checkcapture() {
+  const img = document.body.appendChild(document.createElement('img'));
+  img.dispatchEvent(new Event('error'));
+  window.vConsole.destroy();
+  // No second resource error should reach the removed plugin.
+  img.dispatchEvent(new Event('error'));
+  img.remove();
 }
 
 function logTypes() {
