@@ -420,7 +420,7 @@ export class VConsoleLogModel extends VConsoleModel {
 
   protected _isRepeatedLog(logList: IVConsoleLog[], log: IVConsoleLog) {
     const lastLog = logList[logList.length - 1];
-    if (!lastLog) {
+    if (!lastLog || log.groupLabel !== lastLog.groupLabel || log.groupHeader || lastLog.groupHeader) {
       return false;
     }
 
