@@ -111,7 +111,7 @@ export const isMatchedFilterText = (log: IVConsoleLog, filterText: string) => {
 
 
 // keywords: `%c | %s | %d | %o`
-const logFormattingPattern = /\%[csdo]/g;
+const logFormattingPattern = /(%[csdo])/g;
 /**
  * Styling log output (`%c`), or string substitutions (`%s`, `%d`, `%o`).
  * Apply to the first log only.
