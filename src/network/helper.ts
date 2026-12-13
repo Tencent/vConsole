@@ -15,14 +15,15 @@ export const genGetDataByUrl = (url: string, getData = {}) => {
   if (query.length > 0) {
     query = query.join('?').split('&'); // => 'b=c&d=?e' => ['b=c', 'd=?e']
     for (const q of query) {
-      const kv = q.split('=');
+      const [key, ...parts] = q.split('=');
+      const value = parts.length ? parts.join('=') : undefined;
       try {
-        getData[ kv[0] ] = decodeURIComponent(kv[1]);
+        getData[key] = decodeURIComponent(value);
       } catch (e) {
-        // "URIError: URI malformed" will be thrown when `kv[1]` contains "%", so just use raw data
+        // "URIError: URI malformed" will be thrown when `value` contains "%", so just use raw data
         // @issue #470
         // @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Malformed_URI
-        getData[ kv[0] ] = kv[1];
+        getData[key] = value;
       }
     }
   }
@@ -84,8 +85,8 @@ export const genFormattedBody = (body?: BodyInit) => {
       } else { // 'a=1&b=2&c' => parse as query
         ret = {};
         for (let q of arr) {
-          const kv = q.split('=');
-          ret[ kv[0] ] = kv[1] === undefined ? '' : kv[1];
+          const [key, ...parts] = q.split('=');
+          ret[key] = parts.join('=');
         }
       }
     }
