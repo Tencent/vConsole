@@ -54,6 +54,7 @@
     <div class="section">
       <div class="hd">Others</div>
 
+      <a onclick="checkxhr()" href="javascript:;" class="weui_btn weui_btn_default">Keep separate request records when reusing XMLHttpRequest.</a>
       <a onclick="sendBeacon()" href="javascript:;" class="weui_btn weui_btn_default">sendBeacon</a>
       <a onclick="axiosRequest('GET')" href="javascript:;" class="weui_btn weui_btn_default">Axios: GET</a>
       <a onclick="axiosRequest('POST')" href="javascript:;" class="weui_btn weui_btn_default">Axios: POST</a>
@@ -425,6 +426,17 @@ function postImage() {
     method: 'POST',
   });
   console.info('postImage() End');
+}
+
+function checkxhr() {
+  const xhr = new XMLHttpRequest();
+  xhr.open('GET', './data/success.json?first');
+  xhr.onload = () => {
+    xhr.onload = undefined;
+    xhr.open('GET', './data/success.json?second');
+    xhr.send();
+  };
+  xhr.send();
 }
 
 function sendBeacon() {
