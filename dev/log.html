@@ -17,6 +17,7 @@
     <div class="hd">String</div>
 
       <a onclick="simpleStrings()" href="javascript:;" class="weui_btn weui_btn_default">Simple Strings</a>
+      <a onclick="deepJSON()" href="javascript:;" class="weui_btn weui_btn_default">Copy deep JSON (expect parseable summaries)</a>
       <a onclick="printf()" href="javascript:;" class="weui_btn weui_btn_default">Printf</a>
       <a onclick="styling()" href="javascript:;" class="weui_btn weui_btn_default">Styling</a>
     </div>
@@ -127,6 +128,12 @@ var aa = {
   },
   bc: [1, 2, 3],
 };
+
+function deepJSON() {
+  let data = { arr: [1, 2], obj: { a: 1 } };
+  for (let i = 0; i < 10; i++) data = { nest: data };
+  console.log(data);
+}
 
 function simpleStrings() {
   console.log('Hello vConsole!');
