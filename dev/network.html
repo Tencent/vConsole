@@ -31,6 +31,7 @@
       <div class="hd">WebAssembly</div>
 
       <a onclick="fetchWasm()" href="javascript:;" class="weui_btn weui_btn_default">fetch().wasm (should load once)</a>
+      <a onclick="abortedFetch()" href="javascript:;" class="weui_btn weui_btn_default">Aborted fetch (expect Cancel)</a>
       <a onclick="instantiateStreamingWasm()" href="javascript:;" class="weui_btn weui_btn_default">instantiateStreaming (should load once)</a>
       <p id="wasm-result" style="margin:8px 0;font-size:12px;color:#666"></p>
     </div>
@@ -739,6 +740,12 @@ function wsConnectBinary() {
   sock.onmessage = (e) => { console.log('Binary WebSocket message:', e.data); };
   sock.onerror = () => { console.error('Binary WebSocket error'); };
   sock.onclose = (e) => { console.info('Binary WebSocket closed, code:', e.code); };
+}
+
+function abortedFetch() {
+  const controller = new AbortController();
+  controller.abort();
+  fetch(location.href, { signal: controller.signal }).catch(err => console.log(err.name));
 }
 
 function fetchWasm() {

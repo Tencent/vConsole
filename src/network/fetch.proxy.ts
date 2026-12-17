@@ -132,7 +132,13 @@ export class FetchProxyHandler<T extends typeof fetch> implements ProxyHandler<T
     this.beforeFetch(item, input, init);
 
     return (<ReturnType<T>>target.apply(window, argsList)).then(this.afterFetch(item)).catch((e) => {
-      // mock finally
+      if (item.readyState === 1) {
+        item.readyState = 4;
+        const signal = init?.signal ?? (typeof Request !== 'undefined' && input instanceof Request ? input.signal : null);
+        const aborted = e?.name === 'AbortError' || signal?.aborted;
+        item.cancelState = aborted ? 2 : 0;
+        item.statusText = aborted ? 'Cancel' : 'Error';
+      }
       item.endTime = Date.now();
       item.costTime = item.endTime - (item.startTime || item.endTime);
       this.onUpdateCallback(item);
