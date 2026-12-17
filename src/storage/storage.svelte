@@ -23,10 +23,15 @@
     }
   }
 
+  let refreshId = 0;
   const refreshData = async () => {
+    const id = ++refreshId;
     // console.log('refreshData', $updateTime);
     resetEditState();
-    storageData = await model.getEntries();
+    const entries = await model.getEntries();
+    if (id === refreshId) {
+      storageData = entries;
+    }
   };
   const resetEditState = () => {
     editingIdx = -1;

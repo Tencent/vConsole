@@ -91,7 +91,7 @@ export class VConsoleStorageModel extends VConsoleModel {
     const list: [string, string][] = [];
     for (let i = 0; i < storage.length; i++) {
       const k = storage.key(i);
-      const v = await this.getItem(k);
+      const v = await this.promisify(storage.getItem(k));
       list.push([k, v]);
     }
     return list;
