@@ -170,6 +170,14 @@ export class FetchProxyHandler<T extends typeof fetch> implements ProxyHandler<T
       item.startTimeText = `${sd.year}-${sd.month}-${sd.day} ${sd.hour}:${sd.minute}:${sd.second}.${sd.millisecond}`;
     }
 
+    // The panel renders named entries. Let Headers combine repeated tuple names.
+    if (Array.isArray(requestHeader) && requestHeader.every(Array.isArray) && typeof Headers !== 'undefined') {
+      try {
+        requestHeader = new Headers(requestHeader);
+      } catch (e) {
+        // Let fetch reject malformed headers through its normal promise.
+      }
+    }
     if (Object.prototype.toString.call(requestHeader) === '[object Headers]') {
       item.requestHeader = {};
       for (const [key, value] of <Headers>requestHeader) {
