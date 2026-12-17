@@ -129,12 +129,18 @@ export class XHRProxyHandler<T extends XMLHttpRequest> implements ProxyHandler<T
   protected getSetRequestHeader(target: T) {
     const targetFunction = Reflect.get(target, 'setRequestHeader');
     return (...args) => {
-      if (!this.item.requestHeader) {
-        this.item.requestHeader = {};
+      const result = targetFunction.apply(target, args);
+      const headers = this.item.requestHeader || (this.item.requestHeader = Object.create(null));
+      const name = String(args[0]);
+      const value = String(args[1]).replace(/^[ \t]+|[ \t]+$/g, '');
+      const key = Object.keys(headers).find(key => key.toLowerCase() === name.toLowerCase());
+      if (key) {
+        headers[key] += ', ' + value;
+      } else {
+        headers[name] = value;
       }
-      this.item.requestHeader[args[0]] = args[1];
       this.triggerUpdate();
-      return targetFunction.apply(target, args);
+      return result;
     };
   }
 

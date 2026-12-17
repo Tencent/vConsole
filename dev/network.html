@@ -18,6 +18,7 @@
       <div class="hd">XMLHttpRequest</div>
 
       <a onclick="getAjax()" href="javascript:;" class="weui_btn weui_btn_default">GET XHR</a>
+      <a onclick="repeatHeaders()" href="javascript:;" class="weui_btn weui_btn_default">Repeated XHR headers (expect X-Test: a, b)</a>
       <a onclick="putAjax()" href="javascript:;" class="weui_btn weui_btn_default">PUT XHR</a>
       <a onclick="postAjax()" href="javascript:;" class="weui_btn weui_btn_default">POST XHR (Data: Object)</a>
       <a onclick="postAjax('json')" href="javascript:;" class="weui_btn weui_btn_default">POST XHR (Data: JSON String)</a>
@@ -151,6 +152,14 @@ function postAjax(postType, file = 'large.json') {
   xhr.setRequestHeader.apply(xhr, ['custom-auth', 'foobar']);
   xhr.send(postData);
   // xhr.send(JSON.stringify({foo: 'bar', id: Math.random(), '<xss0>': '<xss1> XSS Attack!'}));
+}
+
+function repeatHeaders() {
+  const xhr = new XMLHttpRequest();
+  xhr.open('GET', location.href);
+  xhr.setRequestHeader('X-Test', 'a');
+  xhr.setRequestHeader('x-test', 'b');
+  xhr.send();
 }
 
 function getAjax() {
