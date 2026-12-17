@@ -48,6 +48,7 @@
       <a onclick="postFetchByRequest()" href="javascript:;" class="weui_btn weui_btn_default">POST Fetch Using XHR</a>
       <a onclick="optionsFetch()" href="javascript:;" class="weui_btn weui_btn_default">OPTIONS Fetch</a>
       <a onclick="fetchIOSLowBug()" href="javascript:;" class="weui_btn weui_btn_default">Fetch iOS LowBug</a>
+      <a onclick="fetchHeaderPairs()" href="javascript:;" class="weui_btn weui_btn_default">Fetch header pairs (expect x-test: a, b)</a>
       <a onclick="fetchStream()" href="javascript:;" class="weui_btn weui_btn_default">Fetch Steam</a>
     </div>
 
@@ -211,6 +212,10 @@ function getFetch() {
   }).then((data) => {
     // console.log('getFetch() json:', data);
   });
+}
+
+function fetchHeaderPairs() {
+  fetch(location.href, { headers: [['X-Test', 'a'], ['x-test', 'b']] });
 }
 
 function fetchIOSLowBug() {
