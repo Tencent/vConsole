@@ -281,14 +281,15 @@ const _safeJSONStringify = (obj, opt: ISafeJSONStringifyOption, _curDepth = 0) =
       const value = obj[key];
       if (isArray(value)) {
         if (opt.maxDepth > -1 && _curDepth >= opt.maxDepth) {
-          opt.ret += 'Array(' + value.length + ')';
+          const summary = 'Array(' + value.length + ')';
+          opt.ret += opt.standardJSON ? JSON.stringify(summary) : summary;
         } else {
           _safeJSONStringify(value, opt, _curDepth + 1);
         }
       } else if (isObject(value)) {
         if (opt.maxDepth > -1 && _curDepth >= opt.maxDepth) {
-          // opt.ret += Object.prototype.toString.call(value);
-          opt.ret += (value.constructor?.name || 'Object') + ' {}';
+          const summary = (value.constructor?.name || 'Object') + ' {}';
+          opt.ret += opt.standardJSON ? JSON.stringify(summary) : summary;
         } else {
           _safeJSONStringify(value, opt, _curDepth + 1);
         }
